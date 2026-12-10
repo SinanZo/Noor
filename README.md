@@ -149,3 +149,7 @@ Contributions are welcome! Please read our [Contributing Guidelines](CONTRIBUTIN
 ---
 
 **Made with ❤️ for the Muslim Ummah**
+
+## Credential handling
+
+Keep OpenAI and other private provider credentials in the server environment only. Next.js exposes `NEXT_PUBLIC_*` values to browser bundles; do not place private AI, payment or database credentials in those variables. Public browser keys must be intentionally publishable and restricted where supported. Environment templates must contain examples only. This guidance does not change application code or configure credentials.
