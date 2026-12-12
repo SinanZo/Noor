@@ -1,0 +1,3 @@
+# Mobile release readiness
+
+Expo SDK 50 and React Native 0.73 remain the baseline. The login contract now uses the existing HTTPS /api/v1/auth/login endpoint. Set EXPO_PUBLIC_API_BASE to a trusted HTTPS API base ending in /api/v1; no default production URL is assumed. Sessions are in memory only; passwords and tokens are not persisted or logged. Signing out clears the local session. Offline contract tests do not prove native runtime compatibility, API availability, server token revocation, or production authentication. Four configured branding assets remain absent; the release gate must continue to fail until original assets are supplied. AI remains a placeholder, and the Expo upgrade and Android/iOS builds are still required. Do not release this candidate.

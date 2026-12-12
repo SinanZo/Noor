@@ -1,8 +1,8 @@
 {
   "aiAssistantTitle": "IslamVerse AI - Islamic Assistant",
-  "aiAssistantDescription": "Ask questions about Islam with AI-powered answers backed by Quran and Hadith",
+  "aiAssistantDescription": "AI-assisted Islamic questions using retrieved Quran and Hadith references",
   "aiAssistantHeading": "IslamVerse AI Assistant",
-  "aiAssistantSubheading": "Ask any question about Islam, and get verified answers with citations",
+  "aiAssistantSubheading": "Ask questions and review retrieved references. AI answers can be incorrect.",
   "askQuestion": "Ask a Question",
   "questionPlaceholder": "Enter your question about Islam...",
   "getAnswer": "Get Answer",
@@ -11,5 +11,11 @@
   "verifiedAnswer": "Verified Answer",
   "scholarReviewed": "Scholar Reviewed",
   "queryHistory": "Query History",
-  "clearHistory": "Clear History"
+  "clearHistory": "Clear History",
+  "aiDisclaimer": "AI-generated answers are not scholarly rulings or independently verified. Consult a qualified scholar.",
+  "signInRequired": "Sign in to ask a question.",
+  "loadingAnswer": "Retrieving sources…",
+  "serviceUnavailable": "The AI service or source retrieval is unavailable. Please try again later.",
+  "retrievedSources": "Retrieved references (not independently verified)",
+  "quranReference": "Quran"
 }

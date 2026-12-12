@@ -23,6 +23,7 @@
   "license": "MIT",
   "dependencies": {
     "adhan": "^4.4.3",
+    "apple-signin-auth": "^1.7.6",
     "axios": "^1.6.5",
     "bcryptjs": "^2.4.3",
     "compression": "^1.7.4",
@@ -31,16 +32,15 @@
     "express": "^4.18.2",
     "express-rate-limit": "^7.1.5",
     "express-validator": "^7.0.1",
+    "google-auth-library": "^9.14.2",
     "helmet": "^7.1.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.0.3",
+    "mongoose": "^9.0.0",
     "morgan": "^1.10.0",
+    "node-fetch": "^3.3.2",
+    "nodemailer": "^10.0.6",
     "openai": "^4.24.1",
-    "stripe": "^14.25.0",
-    "nodemailer": "^6.9.7",
-    "google-auth-library": "^9.14.2",
-    "apple-signin-auth": "^1.7.6",
-    "node-fetch": "^3.3.2"
+    "stripe": "^14.25.0"
   },
   "devDependencies": {
     "jest": "^29.7.0",

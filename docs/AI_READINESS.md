@@ -1,0 +1,3 @@
+# AI feature readiness
+
+This branch restores the missing UI and wires the existing server controller to an authenticated, rate-limited endpoint. The feature is disabled unless NOOR_AI_ENABLED=true. Do not enable it until Quran and Hadith corpus provenance, embedding ingestion, vector indexes, retrieval quality, citation validity, provider configuration and cost controls have been verified. The Quran embedding schema matches the existing controller contract; this does not provision collections or indexes in Atlas. No provider key belongs in browser variables. No live AI requests or corpus ingestion are part of CI. The interface must not label generated answers as verified or scholar-reviewed.
