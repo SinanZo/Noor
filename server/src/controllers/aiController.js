@@ -30,25 +30,18 @@ async function embedQuery(text) {
  */
 exports.askAI = async (req, res) => {
   try {
-    const q = String(req.body.q || '').trim();
+    const q = typeof req.body?.q === 'string' ? req.body.q.trim() : '';
     
-    if (!q) {
+    if (!q || q.length > 1000) {
       return res.status(400).json({
         success: false,
-        error: 'Empty question'
+        error: 'Question must contain 1–1000 characters'
       });
     }
 
     // Check if OpenAI is configured
-    if (!openai) {
-      return res.status(503).json({
-        success: false,
-        error: 'AI service not configured',
-        mock: true,
-        answer: `Mock response: Your question "${q}" has been received. To enable AI responses with Quran and Hadith RAG, please configure OPENAI_API_KEY in your environment variables.`,
-        quranRefs: [],
-        hadithRefs: []
-      });
+    if (process.env.NOOR_AI_ENABLED !== 'true' || !openai) {
+      return res.status(503).json({ success: false, error: 'AI service unavailable' });
     }
 
     // Generate embedding for question
@@ -108,6 +101,11 @@ exports.askAI = async (req, res) => {
       console.warn('Hadith vector search failed, falling back to empty results:', vectorErr.message);
     }
     
+    // Fail closed if retrieval has no evidence. Never fabricate a sourced answer.
+    if (!quranResults.length && !hadithResults.length) {
+      return res.status(503).json({ success: false, error: 'Source retrieval unavailable' });
+    }
+
     // Build context
     const contextQuran = quranResults
       .map(r => `QURAN (${r.surah}:${r.ayah}) ${r.text}`)
@@ -139,7 +137,8 @@ exports.askAI = async (req, res) => {
       max_tokens: 1000,
     });
     
-    const answer = completion.choices[0]?.message?.content || 'No response generated.';
+    const answer = completion.choices[0]?.message?.content?.trim();
+    if (!answer) return res.status(503).json({ success: false, error: 'AI service unavailable' });
     
     res.json({
       success: true,
@@ -160,11 +159,10 @@ exports.askAI = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('AI ask error:', error);
+    console.error('AI request failed');
     res.status(500).json({
       success: false,
-      error: 'Failed to process AI request',
-      message: error.message
+      error: 'Failed to process AI request'
     });
   }
 };

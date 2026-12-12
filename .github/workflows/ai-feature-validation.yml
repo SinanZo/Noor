@@ -1,0 +1,51 @@
+name: AI feature validation
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NOOR_AI_ENABLED: 'false'
+      OPENAI_API_KEY: ''
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@10.34.5 --ignore-scripts --no-audit --no-fund
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: node --test server/tests/ai-readiness.test.cjs
+      - run: pnpm -C client run build
+      - name: Validate server JavaScript syntax
+        run: find server/src -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Check server startup with no external service credentials
+        shell: bash
+        env:
+          NODE_ENV: test
+          PORT: '5081'
+          MONGO_URI: ''
+          STRIPE_SECRET_KEY: ''
+        run: |
+          set -euo pipefail
+          node server/src/app.js > "$RUNNER_TEMP/noor-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:5081/health > "$RUNNER_TEMP/health.json"; then
+              node -e "if (JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).status !== 'OK') process.exit(1)" "$RUNNER_TEMP/health.json"
+              code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"q":"test"}' http://127.0.0.1:5081/api/v1/ai/ask)
+              test "$code" = 401
+              echo 'PASS: health endpoint and unauthenticated AI denial'
+              exit 0
+            fi
+            if ! kill -0 "$pid" 2>/dev/null; then tail -n 25 "$RUNNER_TEMP/noor-server.log"; exit 1; fi
+            sleep 1
+          done
+          tail -n 25 "$RUNNER_TEMP/noor-server.log"
+          exit 1

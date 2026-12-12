@@ -1,6 +1,6 @@
 {
   "prayerTimeTitle": "Prayer Times - Salah Schedule",
-  "prayerTimeDescription": "Get accurate prayer times based on your location with Qibla compass and mosque finder",
+  "prayerTimeDescription": "Calculated prayer schedules, Qibla bearing and estimated Hijri date",
   "prayerTimeHeading": "Prayer Times 360°",
   "fajr": "Fajr",
   "dhuhr": "Dhuhr",
@@ -15,5 +15,18 @@
   "islamicDate": "Islamic Date",
   "changeLocation": "Change Location",
   "calculationMethod": "Calculation Method",
-  "notifications": "Prayer Notifications"
+  "notifications": "Prayer Notifications",
+  "calculationNotice": "Calculated estimates in your device time zone; compare with your local mosque. Location is requested only when you choose.",
+  "useLocation": "Use my location",
+  "loadingSchedule": "Calculating…",
+  "locationUnavailable": "Location or direction unavailable. Check permission and try again.",
+  "scheduleUnavailable": "Prayer schedule unavailable. No estimated times will be substituted.",
+  "bearingNotice": "Bearing clockwise from true north, not a live device compass.",
+  "calendarNotice": "Calculated Umm al-Qura date; local moon sightings may differ.",
+  "calendarUnavailable": "Calendar unavailable.",
+  "mosqueNotice": "Open a map search for mosques. No location is sent by this link.",
+  "openMap": "Search on map",
+  "widget": {
+    "title": "Prayer times"
+  }
 }
