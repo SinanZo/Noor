@@ -1,0 +1,3 @@
+# Mobile release readiness
+
+Current baseline: Expo SDK 50, React Native 0.73, React 18.2. The current mobile package has no automated tests. Four configured image assets are absent; authentication is a stub and logs the email address; the AI screen is a placeholder. Do not claim native app readiness or enable release builds until original branded assets, actual authentication and end-to-end native validation are available. The new readiness check is deliberately failing on existing blockers, not a substitute for native builds. Upgrade Expo and matching dependencies using the supported SDK sequence and validate Android/iOS separately. No credentials or device location are needed for this check.
